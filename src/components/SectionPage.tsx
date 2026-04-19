@@ -17,13 +17,13 @@ export function SectionPage({
   const isLight = theme === "light";
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 animate-[fadeScale_180ms_ease-out] md:space-y-6">
       <header
         className={[
-          "rounded-3xl p-6 shadow-[0_20px_60px_rgba(2,6,23,0.12)] backdrop-blur",
+          "rounded-3xl p-6 backdrop-blur transition-colors duration-300 md:p-7",
           isLight
-            ? "border border-slate-200 bg-white/90"
-            : "border border-slate-800/70 bg-slate-950/70",
+            ? "border border-slate-200 bg-white/90 shadow-[0_16px_36px_rgba(15,23,42,0.08)]"
+            : "border border-slate-800/70 bg-slate-950/70 shadow-[0_20px_60px_rgba(2,6,23,0.28)]",
         ].join(" ")}
       >
         <p
@@ -36,7 +36,7 @@ export function SectionPage({
         </p>
         <h1
           className={[
-            "text-3xl font-semibold tracking-tight md:text-4xl",
+            "text-3xl font-semibold tracking-tight md:text-[2.15rem]",
             isLight ? "text-slate-900" : "text-white",
           ].join(" ")}
         >

@@ -133,6 +133,8 @@ export function Header({
   const userName = user?.name?.trim() || "Guest";
   const userInitial = userName.slice(0, 1).toUpperCase();
 
+  const isLight = theme === "light";
+
   const handleLogout = () => {
     logout();
     navigate("/login", { replace: true });
@@ -142,15 +144,18 @@ export function Header({
     <header
       ref={panelRef}
       className={[
-        "sticky top-4 z-30 mb-5 rounded-[28px] border border-white/10 px-4 py-4 shadow-[0_24px_60px_rgba(2,6,23,0.35)] backdrop-blur-xl md:px-5",
-        theme === "light"
-          ? "bg-white/75 text-slate-900"
-          : "bg-slate-950/70 text-slate-100",
+        "sticky top-4 z-30 mb-5 rounded-[28px] px-4 py-4 backdrop-blur-xl transition-colors duration-300 md:px-5",
+        isLight
+          ? "border border-slate-200 bg-white/85 text-slate-900 shadow-[0_20px_45px_rgba(15,23,42,0.08)]"
+          : "border border-white/10 bg-slate-950/70 text-slate-100 shadow-[0_24px_60px_rgba(2,6,23,0.35)]",
       ].join(" ")}
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-cyan-300/80">
+          <p className={[
+            "text-[11px] font-semibold uppercase tracking-[0.26em]",
+            isLight ? "text-cyan-700/90" : "text-cyan-300/80",
+          ].join(" ")}>
             Crypto Tracker
           </p>
           <h1 className="mt-1 truncate text-2xl font-semibold tracking-tight md:text-3xl">
@@ -169,7 +174,7 @@ export function Header({
               placeholder="Search crypto..."
               className={[
                 "w-[280px] rounded-2xl border px-10 py-2.5 text-sm outline-none transition",
-                theme === "light"
+                isLight
                   ? "border-slate-200 bg-white/90 text-slate-900 placeholder:text-slate-400 focus:border-cyan-400"
                   : "border-white/10 bg-slate-900/80 text-slate-100 placeholder:text-slate-400 focus:border-cyan-400/50",
               ].join(" ")}
@@ -181,7 +186,7 @@ export function Header({
             onClick={() => setMobileSearchOpen((value) => !value)}
             className={[
               "grid h-11 w-11 place-items-center rounded-2xl border transition sm:hidden",
-              theme === "light"
+              isLight
                 ? "border-slate-200 bg-white/90 text-slate-800"
                 : "border-white/10 bg-slate-900/80 text-slate-100",
             ].join(" ")}
@@ -196,7 +201,7 @@ export function Header({
             onClick={() => setNotificationsOpen((value) => !value)}
             className={[
               "relative grid h-11 w-11 place-items-center rounded-2xl border transition hover:scale-[1.03]",
-              theme === "light"
+              isLight
                 ? "border-slate-200 bg-white/90 text-slate-800"
                 : "border-white/10 bg-slate-900/80 text-slate-100",
             ].join(" ")}
@@ -216,7 +221,7 @@ export function Header({
             onClick={onThemeToggle}
             className={[
               "group flex h-11 items-center gap-2 rounded-2xl border px-3 text-sm font-medium transition hover:scale-[1.02]",
-              theme === "light"
+              isLight
                 ? "border-slate-200 bg-white/90 text-slate-800"
                 : "border-white/10 bg-slate-900/80 text-slate-100",
             ].join(" ")}
@@ -238,7 +243,7 @@ export function Header({
               onClick={() => setMenuOpen((value) => !value)}
               className={[
                 "flex items-center gap-3 rounded-2xl border px-3 py-2.5 text-left transition hover:scale-[1.01]",
-                theme === "light"
+                  isLight
                   ? "border-slate-200 bg-white/90 text-slate-900"
                   : "border-white/10 bg-slate-900/80 text-slate-100",
               ].join(" ")}
@@ -250,7 +255,10 @@ export function Header({
               </span>
               <span className="hidden min-w-0 sm:block">
                 <span className="block truncate text-sm font-semibold">{user.name}</span>
-                <span className="block truncate text-xs text-slate-400">{user.email}</span>
+                <span className={[
+                  "block truncate text-xs",
+                  isLight ? "text-slate-500" : "text-slate-400",
+                ].join(" ")}>{user.email}</span>
               </span>
             </button>
           ) : (
@@ -274,21 +282,42 @@ export function Header({
               value={searchTerm}
               onChange={(event) => onSearchTermChange(event.target.value)}
               placeholder="Search crypto..."
-              className="w-full rounded-2xl border border-white/10 bg-slate-900/80 py-2.5 pl-10 pr-4 text-sm text-slate-100 outline-none focus:border-cyan-400/50"
+              className={[
+                "w-full rounded-2xl py-2.5 pl-10 pr-4 text-sm outline-none",
+                isLight
+                  ? "border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:border-cyan-400"
+                  : "border border-white/10 bg-slate-900/80 text-slate-100 placeholder:text-slate-400 focus:border-cyan-400/50",
+              ].join(" ")}
             />
           </div>
         </div>
       )}
 
       {notificationsOpen && (
-        <div className="absolute right-4 top-[calc(100%+0.5rem)] w-[340px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-3xl border border-white/10 bg-slate-950/95 shadow-[0_30px_60px_rgba(2,6,23,0.45)] animate-[fadeScale_180ms_ease-out]">
-          <div className="flex items-center justify-between border-b border-white/5 px-4 py-3">
-            <p className="text-sm font-semibold text-white">Notifications</p>
-            <p className="text-xs text-slate-400">{unreadCount} unread</p>
+        <div className={[
+          "absolute right-4 top-[calc(100%+0.5rem)] w-[340px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-3xl animate-[fadeScale_180ms_ease-out]",
+          isLight
+            ? "border border-slate-200 bg-white shadow-[0_18px_42px_rgba(15,23,42,0.14)]"
+            : "border border-white/10 bg-slate-950/95 shadow-[0_30px_60px_rgba(2,6,23,0.45)]",
+        ].join(" ")}>
+          <div className={[
+            "flex items-center justify-between px-4 py-3",
+            isLight ? "border-b border-slate-200" : "border-b border-white/5",
+          ].join(" ")}>
+            <p className={isLight ? "text-sm font-semibold text-slate-900" : "text-sm font-semibold text-white"}>Notifications</p>
+            <p className={isLight ? "text-xs text-slate-500" : "text-xs text-slate-400"}>{unreadCount} unread</p>
           </div>
           <div className="space-y-2 p-3">
             {notifications.map((item) => (
-              <div key={item.id} className="rounded-2xl border border-white/5 bg-white/5 p-3 transition hover:bg-white/8">
+              <div
+                key={item.id}
+                className={[
+                  "rounded-2xl p-3 transition",
+                  isLight
+                    ? "border border-slate-200 bg-slate-50 hover:bg-slate-100"
+                    : "border border-white/5 bg-white/5 hover:bg-white/8",
+                ].join(" ")}
+              >
                 <div className="flex items-start gap-3">
                   <span className={[
                     "mt-0.5 h-2.5 w-2.5 rounded-full",
@@ -299,8 +328,8 @@ export function Header({
                         : "bg-cyan-400",
                   ].join(" ")} />
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-white">{item.title}</p>
-                    <p className="mt-1 text-sm text-slate-400">{item.detail}</p>
+                    <p className={isLight ? "text-sm font-semibold text-slate-900" : "text-sm font-semibold text-white"}>{item.title}</p>
+                    <p className={isLight ? "mt-1 text-sm text-slate-600" : "mt-1 text-sm text-slate-400"}>{item.detail}</p>
                   </div>
                 </div>
               </div>
@@ -310,26 +339,52 @@ export function Header({
       )}
 
       {menuOpen && user && (
-        <div className="absolute right-4 top-[calc(100%+0.5rem)] w-56 overflow-hidden rounded-3xl border border-white/10 bg-slate-950/95 shadow-[0_30px_60px_rgba(2,6,23,0.45)] animate-[fadeScale_180ms_ease-out]">
-          <div className="border-b border-white/5 px-4 py-3">
-            <p className="text-sm font-semibold text-white">{user.name}</p>
-            <p className="text-xs text-slate-400">{user.email}</p>
+        <div className={[
+          "absolute right-4 top-[calc(100%+0.5rem)] w-56 overflow-hidden rounded-3xl animate-[fadeScale_180ms_ease-out]",
+          isLight
+            ? "border border-slate-200 bg-white shadow-[0_18px_42px_rgba(15,23,42,0.14)]"
+            : "border border-white/10 bg-slate-950/95 shadow-[0_30px_60px_rgba(2,6,23,0.45)]",
+        ].join(" ")}>
+          <div className={[
+            "px-4 py-3",
+            isLight ? "border-b border-slate-200" : "border-b border-white/5",
+          ].join(" ")}>
+            <p className={isLight ? "text-sm font-semibold text-slate-900" : "text-sm font-semibold text-white"}>{user.name}</p>
+            <p className={isLight ? "text-xs text-slate-500" : "text-xs text-slate-400"}>{user.email}</p>
           </div>
           <div className="p-2">
-            <button type="button" className="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-slate-200 transition hover:bg-white/5">
+            <button
+              type="button"
+              className={[
+                "flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm transition",
+                isLight ? "text-slate-700 hover:bg-slate-100" : "text-slate-200 hover:bg-white/5",
+              ].join(" ")}
+            >
               <UserIcon />
               Profile
             </button>
-            <button type="button" className="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-slate-200 transition hover:bg-white/5">
+            <button
+              type="button"
+              className={[
+                "flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm transition",
+                isLight ? "text-slate-700 hover:bg-slate-100" : "text-slate-200 hover:bg-white/5",
+              ].join(" ")}
+            >
               <SettingsIcon />
               Settings
             </button>
             <button
               type="button"
               onClick={handleLogout}
-              className="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-rose-200 transition hover:bg-rose-500/10"
+              className={[
+                "flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm transition",
+                isLight ? "text-rose-600 hover:bg-rose-50" : "text-rose-200 hover:bg-rose-500/10",
+              ].join(" ")}
             >
-              <span className="h-4 w-4 rounded-full border border-rose-300/40" />
+              <span className={[
+                "h-4 w-4 rounded-full",
+                isLight ? "border border-rose-300" : "border border-rose-300/40",
+              ].join(" ")} />
               Logout
             </button>
           </div>
