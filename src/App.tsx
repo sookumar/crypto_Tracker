@@ -164,6 +164,7 @@ function App() {
   );
 
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [activeMenu, setActiveMenu] = useState("dashboard");
   const [marketPage, setMarketPage] = useState(1);
 
   useEffect(() => {
@@ -483,38 +484,117 @@ function App() {
             ←
           </button>
         </div>
-        <div className="sidebar-brand">
-          <span className="sidebar-brand-mark">▮</span>
-          <span>Crypto Tracker</span>
-        </div>
-        <div className="profile-card">
-          <div className="profile-avatar">S</div>
-          <div>
-            <p className="sidebar-label">Profile</p>
-            <strong>Suraj</strong>
-            <p className="muted">Crypto Builder</p>
-          </div>
+        <div className="sidebar-top">
+          <button
+            type="button"
+            className="sidebar-logo"
+            title="Crypto Tracker"
+            aria-label="Home"
+          >
+            🪙
+          </button>
         </div>
 
-        <nav className="sidebar-nav" aria-label="Sidebar navigation">
-          <p className="sidebar-nav-title">Workspace</p>
-          <button type="button" className="ghost sidebar-btn active">
-            Dashboard
+        <nav className="sidebar-nav-main" aria-label="Main navigation">
+          <button
+            type="button"
+            className={`sidebar-nav-item ${activeMenu === "dashboard" ? "active" : ""}`}
+            onClick={() => setActiveMenu("dashboard")}
+            title="Dashboard"
+            aria-label="Dashboard"
+          >
+            <span className="nav-icon">📊</span>
+            <span className="nav-label">Dashboard</span>
           </button>
-          <button type="button" className="ghost sidebar-btn">
-            Portfolio
+          <button
+            type="button"
+            className={`sidebar-nav-item ${activeMenu === "portfolio" ? "active" : ""}`}
+            onClick={() => setActiveMenu("portfolio")}
+            title="Portfolio"
+            aria-label="Portfolio"
+          >
+            <span className="nav-icon">💼</span>
+            <span className="nav-label">Portfolio</span>
           </button>
-          <button type="button" className="ghost sidebar-btn">
-            Watchlist
+          <button
+            type="button"
+            className={`sidebar-nav-item ${activeMenu === "watchlist" ? "active" : ""}`}
+            onClick={() => setActiveMenu("watchlist")}
+            title="Watchlist"
+            aria-label="Watchlist"
+          >
+            <span className="nav-icon">⭐</span>
+            <span className="nav-label">Watchlist</span>
           </button>
-          <button type="button" className="ghost sidebar-btn">
-            Alerts
+          <button
+            type="button"
+            className={`sidebar-nav-item ${activeMenu === "alerts" ? "active" : ""}`}
+            onClick={() => setActiveMenu("alerts")}
+            title="Alerts"
+            aria-label="Alerts"
+          >
+            <span className="nav-icon">🔔</span>
+            <span className="nav-label">Alerts</span>
           </button>
         </nav>
 
-        <section className="settings-card">
-          <p className="sidebar-label">Settings</p>
-          <label className="switch-row">
+        <nav className="sidebar-nav-market" aria-label="Market navigation">
+          <p className="sidebar-section-title">Market</p>
+          <button
+            type="button"
+            className={`sidebar-nav-item ${activeMenu === "market" ? "active" : ""}`}
+            onClick={() => setActiveMenu("market")}
+            title="Market Overview"
+            aria-label="Market Overview"
+          >
+            <span className="nav-icon">📈</span>
+            <span className="nav-label">Overview</span>
+          </button>
+          <button
+            type="button"
+            className={`sidebar-nav-item ${activeMenu === "trending" ? "active" : ""}`}
+            onClick={() => setActiveMenu("trending")}
+            title="Trending Coins"
+            aria-label="Trending Coins"
+          >
+            <span className="nav-icon">🔥</span>
+            <span className="nav-label">Trending</span>
+          </button>
+          <button
+            type="button"
+            className={`sidebar-nav-item ${activeMenu === "news" ? "active" : ""}`}
+            onClick={() => setActiveMenu("news")}
+            title="News"
+            aria-label="News"
+          >
+            <span className="nav-icon">📰</span>
+            <span className="nav-label">News</span>
+          </button>
+        </nav>
+
+        <div className="sidebar-spacer"></div>
+
+        <section className="sidebar-bottom">
+          <button
+            type="button"
+            className={`sidebar-nav-item ${activeMenu === "settings" ? "active" : ""}`}
+            onClick={() => setActiveMenu("settings")}
+            title="Settings"
+            aria-label="Settings"
+          >
+            <span className="nav-icon">⚙️</span>
+            <span className="nav-label">Settings</span>
+          </button>
+          
+          <div className="sidebar-profile">
+            <div className="profile-avatar-small">S</div>
+            <div className="profile-info">
+              <p className="profile-name">Suraj</p>
+              <p className="profile-role">Builder</p>
+            </div>
+          </div>
+
+          <label className="sidebar-theme-toggle" title="Toggle dark mode">
             <input
               type="checkbox"
               checked={themeMode === "dark"}
@@ -522,9 +602,8 @@ function App() {
                 setThemeMode(event.target.checked ? "dark" : "light")
               }
             />
-            Dark mode
+            <span className="toggle-label">{themeMode === "dark" ? "🌙" : "☀️"}</span>
           </label>
-          <p className="muted">Theme applies instantly across the app.</p>
         </section>
       </aside>
 
