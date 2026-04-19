@@ -164,7 +164,15 @@ export function AlertsPage() {
           onSubmit={createAlert}
           className={["rounded-3xl p-6", surfaceCard].join(" ")}
         >
-          <h2 className={isLight ? "text-lg font-semibold text-slate-900" : "text-lg font-semibold text-white"}>Create Alert</h2>
+          <h2
+            className={
+              isLight
+                ? "text-lg font-semibold text-slate-900"
+                : "text-lg font-semibold text-white"
+            }
+          >
+            Create Alert
+          </h2>
 
           {error && (
             <p className="mt-4 rounded-2xl border border-rose-500/35 bg-rose-500/10 p-3 text-sm text-rose-600">
@@ -242,11 +250,23 @@ export function AlertsPage() {
 
         <div className="space-y-4">
           <div className={["rounded-3xl p-4", surfaceCard].join(" ")}>
-            <h2 className={isLight ? "mb-3 px-2 text-lg font-semibold text-slate-900" : "mb-3 px-2 text-lg font-semibold text-white"}>
+            <h2
+              className={
+                isLight
+                  ? "mb-3 px-2 text-lg font-semibold text-slate-900"
+                  : "mb-3 px-2 text-lg font-semibold text-white"
+              }
+            >
               Active Alerts
             </h2>
             {alerts.length === 0 ? (
-              <p className={["rounded-2xl p-4 text-sm", softPanel, mutedText].join(" ")}>
+              <p
+                className={[
+                  "rounded-2xl p-4 text-sm",
+                  softPanel,
+                  mutedText,
+                ].join(" ")}
+              >
                 No alerts yet. Create one from the form.
               </p>
             ) : (
@@ -260,7 +280,13 @@ export function AlertsPage() {
                     >
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <p className={isLight ? "font-semibold text-slate-900" : "font-semibold text-white"}>
+                          <p
+                            className={
+                              isLight
+                                ? "font-semibold text-slate-900"
+                                : "font-semibold text-white"
+                            }
+                          >
                             {coin?.name ?? alert.coinId}
                           </p>
                           <p className={["text-sm", mutedText].join(" ")}>
@@ -307,11 +333,23 @@ export function AlertsPage() {
           </div>
 
           <div className={["rounded-3xl p-4", surfaceCard].join(" ")}>
-            <h2 className={isLight ? "mb-3 px-2 text-lg font-semibold text-slate-900" : "mb-3 px-2 text-lg font-semibold text-white"}>
+            <h2
+              className={
+                isLight
+                  ? "mb-3 px-2 text-lg font-semibold text-slate-900"
+                  : "mb-3 px-2 text-lg font-semibold text-white"
+              }
+            >
               Triggered Now
             </h2>
             {triggeredAlerts.length === 0 ? (
-              <p className={["rounded-2xl p-4 text-sm", softPanel, mutedText].join(" ")}>
+              <p
+                className={[
+                  "rounded-2xl p-4 text-sm",
+                  softPanel,
+                  mutedText,
+                ].join(" ")}
+              >
                 No triggers at the moment.
               </p>
             ) : (
@@ -330,10 +368,22 @@ export function AlertsPage() {
                           : "border-emerald-500/35 bg-emerald-500/10",
                       ].join(" ")}
                     >
-                      <p className={isLight ? "font-semibold text-emerald-700" : "font-semibold text-emerald-100"}>
+                      <p
+                        className={
+                          isLight
+                            ? "font-semibold text-emerald-700"
+                            : "font-semibold text-emerald-100"
+                        }
+                      >
                         {coin?.name ?? trigger.coinId} alert hit
                       </p>
-                      <p className={isLight ? "mt-1 text-sm text-emerald-700/90" : "mt-1 text-sm text-emerald-200/90"}>
+                      <p
+                        className={
+                          isLight
+                            ? "mt-1 text-sm text-emerald-700/90"
+                            : "mt-1 text-sm text-emerald-200/90"
+                        }
+                      >
                         Current {formatCurrency(trigger.currentPrice)} vs target{" "}
                         {formatCurrency(trigger.targetPrice)} (
                         {trigger.direction}).

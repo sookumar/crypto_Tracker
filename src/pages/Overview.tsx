@@ -14,7 +14,8 @@ function formatCompactCurrency(value: number): string {
 }
 
 export function OverviewPage() {
-  const { searchTerm: headerSearchTerm, theme } = useOutletContext<LayoutOutletContext>();
+  const { searchTerm: headerSearchTerm, theme } =
+    useOutletContext<LayoutOutletContext>();
   const [coins, setCoins] = useState<MarketCoin[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -128,45 +129,96 @@ export function OverviewPage() {
     >
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <div className={["rounded-3xl p-5", surfaceCard].join(" ")}>
-          <p className={["text-xs uppercase tracking-[0.22em]", mutedText].join(" ")}>
+          <p
+            className={["text-xs uppercase tracking-[0.22em]", mutedText].join(
+              " ",
+            )}
+          >
             Market Cap
           </p>
-          <p className={isLight ? "mt-3 text-2xl font-semibold text-slate-900" : "mt-3 text-2xl font-semibold text-white"}>
+          <p
+            className={
+              isLight
+                ? "mt-3 text-2xl font-semibold text-slate-900"
+                : "mt-3 text-2xl font-semibold text-white"
+            }
+          >
             {formatCompactCurrency(stats.totalMarketCap)}
           </p>
         </div>
         <div className={["rounded-3xl p-5", surfaceCard].join(" ")}>
-          <p className={["text-xs uppercase tracking-[0.22em]", mutedText].join(" ")}>
+          <p
+            className={["text-xs uppercase tracking-[0.22em]", mutedText].join(
+              " ",
+            )}
+          >
             24H Volume
           </p>
-          <p className={isLight ? "mt-3 text-2xl font-semibold text-slate-900" : "mt-3 text-2xl font-semibold text-white"}>
+          <p
+            className={
+              isLight
+                ? "mt-3 text-2xl font-semibold text-slate-900"
+                : "mt-3 text-2xl font-semibold text-white"
+            }
+          >
             {formatCompactCurrency(stats.totalVolume)}
           </p>
         </div>
         <div className={["rounded-3xl p-5", surfaceCard].join(" ")}>
-          <p className={["text-xs uppercase tracking-[0.22em]", mutedText].join(" ")}>
+          <p
+            className={["text-xs uppercase tracking-[0.22em]", mutedText].join(
+              " ",
+            )}
+          >
             Gainers / Losers
           </p>
-          <p className={isLight ? "mt-3 text-2xl font-semibold text-slate-900" : "mt-3 text-2xl font-semibold text-white"}>
+          <p
+            className={
+              isLight
+                ? "mt-3 text-2xl font-semibold text-slate-900"
+                : "mt-3 text-2xl font-semibold text-white"
+            }
+          >
             {stats.gainers} / {stats.losers}
           </p>
         </div>
         <div className={["rounded-3xl p-5", surfaceCard].join(" ")}>
-          <p className={["text-xs uppercase tracking-[0.22em]", mutedText].join(" ")}>
+          <p
+            className={["text-xs uppercase tracking-[0.22em]", mutedText].join(
+              " ",
+            )}
+          >
             BTC Dominance
           </p>
-          <p className={isLight ? "mt-3 text-2xl font-semibold text-slate-900" : "mt-3 text-2xl font-semibold text-white"}>
+          <p
+            className={
+              isLight
+                ? "mt-3 text-2xl font-semibold text-slate-900"
+                : "mt-3 text-2xl font-semibold text-white"
+            }
+          >
             {stats.btcDominance.toFixed(2)}%
           </p>
         </div>
       </div>
 
       <div className={["rounded-3xl p-4", surfaceCard].join(" ")}>
-        <h2 className={isLight ? "mb-3 px-2 text-lg font-semibold text-slate-900" : "mb-3 px-2 text-lg font-semibold text-white"}>
+        <h2
+          className={
+            isLight
+              ? "mb-3 px-2 text-lg font-semibold text-slate-900"
+              : "mb-3 px-2 text-lg font-semibold text-white"
+          }
+        >
           Top Market Cap Assets
         </h2>
 
-        <div className={["mb-3 grid gap-3 rounded-2xl p-3 md:grid-cols-[1fr_auto_auto]", softPanel].join(" ")}>
+        <div
+          className={[
+            "mb-3 grid gap-3 rounded-2xl p-3 md:grid-cols-[1fr_auto_auto]",
+            softPanel,
+          ].join(" ")}
+        >
           <input
             value={searchTerm}
             onChange={(event) => setSearchTerm(event.target.value)}
@@ -187,14 +239,21 @@ export function OverviewPage() {
             }
             className={[
               "rounded-xl px-3 py-2 text-sm outline-none",
-              isLight ? "border border-slate-200 bg-white text-slate-900" : "border border-slate-800 bg-slate-950/80 text-slate-200",
+              isLight
+                ? "border border-slate-200 bg-white text-slate-900"
+                : "border border-slate-800 bg-slate-950/80 text-slate-200",
             ].join(" ")}
           >
             <option value="all">All</option>
             <option value="gainers">Gainers</option>
             <option value="losers">Losers</option>
           </select>
-          <p className={["self-center text-xs uppercase tracking-[0.16em]", mutedText].join(" ")}>
+          <p
+            className={[
+              "self-center text-xs uppercase tracking-[0.16em]",
+              mutedText,
+            ].join(" ")}
+          >
             {filteredCoins.length} results
           </p>
         </div>
@@ -211,15 +270,23 @@ export function OverviewPage() {
         )}
 
         {!loading && !error && (
-          <div className={[
-            "overflow-auto rounded-2xl",
-            isLight ? "border border-slate-200 bg-white" : "border border-slate-800/70",
-          ].join(" ")}>
-            <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className={[
-                "text-xs uppercase tracking-[0.16em]",
-                isLight ? "bg-slate-50 text-slate-500" : "bg-slate-950/95 text-slate-400",
-              ].join(" ")}>
+          <div
+            className={[
+              "overflow-auto rounded-2xl",
+              isLight
+                ? "border border-slate-200 bg-white"
+                : "border border-slate-800/70 bg-slate-950/45",
+            ].join(" ")}
+          >
+            <table className="w-full min-w-[720px] text-left text-[13px] md:text-sm">
+              <thead
+                className={[
+                  "sticky top-0 z-10 text-xs uppercase tracking-[0.16em]",
+                  isLight
+                    ? "bg-slate-50 text-slate-500"
+                    : "bg-slate-950/95 text-slate-400",
+                ].join(" ")}
+              >
                 <tr>
                   <th className="px-4 py-3 font-medium">Rank</th>
                   <th className="px-4 py-3 font-medium">Asset</th>
@@ -236,10 +303,18 @@ export function OverviewPage() {
                       key={coin.id}
                       className={[
                         "border-t transition",
-                        isLight ? "border-slate-200 hover:bg-slate-50" : "border-slate-800/70 hover:bg-slate-900/55",
+                        isLight
+                          ? "border-slate-200 hover:bg-slate-50"
+                          : "border-slate-800/70 hover:bg-slate-900/55",
                       ].join(" ")}
                     >
-                      <td className={isLight ? "px-4 py-3 text-slate-700" : "px-4 py-3 text-slate-300"}>
+                      <td
+                        className={
+                          isLight
+                            ? "px-4 py-3 text-slate-700"
+                            : "px-4 py-3 text-slate-300"
+                        }
+                      >
                         #{coin.marketCapRank}
                       </td>
                       <td className="px-4 py-3">
@@ -251,16 +326,33 @@ export function OverviewPage() {
                             loading="lazy"
                           />
                           <div>
-                            <p className={isLight ? "font-semibold text-slate-900" : "font-semibold text-white"}>
+                            <p
+                              className={
+                                isLight
+                                  ? "font-semibold text-slate-900"
+                                  : "font-semibold text-white"
+                              }
+                            >
                               {coin.name}
                             </p>
-                            <p className={["text-xs uppercase tracking-[0.14em]", mutedText].join(" ")}>
+                            <p
+                              className={[
+                                "text-xs uppercase tracking-[0.14em]",
+                                mutedText,
+                              ].join(" ")}
+                            >
                               {coin.symbol}
                             </p>
                           </div>
                         </div>
                       </td>
-                      <td className={isLight ? "px-4 py-3 text-slate-700" : "px-4 py-3 text-slate-200"}>
+                      <td
+                        className={
+                          isLight
+                            ? "px-4 py-3 text-slate-700"
+                            : "px-4 py-3 text-slate-200"
+                        }
+                      >
                         {formatCompactCurrency(coin.currentPrice)}
                       </td>
                       <td
@@ -272,7 +364,13 @@ export function OverviewPage() {
                         {positive ? "+" : ""}
                         {coin.priceChangePercentage24h.toFixed(2)}%
                       </td>
-                      <td className={isLight ? "px-4 py-3 text-slate-700" : "px-4 py-3 text-slate-300"}>
+                      <td
+                        className={
+                          isLight
+                            ? "px-4 py-3 text-slate-700"
+                            : "px-4 py-3 text-slate-300"
+                        }
+                      >
                         {formatCompactCurrency(coin.marketCap)}
                       </td>
                     </tr>
@@ -284,14 +382,25 @@ export function OverviewPage() {
         )}
 
         {!loading && !error && filteredCoins.length === 0 && (
-          <p className={["mt-3 rounded-2xl p-4 text-sm", softPanel, mutedText].join(" ")}>
+          <p
+            className={[
+              "mt-3 rounded-2xl p-4 text-sm",
+              softPanel,
+              mutedText,
+            ].join(" ")}
+          >
             No coins matched your search/filter criteria.
           </p>
         )}
 
         {!loading && !error && filteredCoins.length > 0 && (
           <div className="mt-3 flex items-center justify-between px-1">
-            <p className={["text-xs uppercase tracking-[0.16em]", mutedText].join(" ")}>
+            <p
+              className={[
+                "text-xs uppercase tracking-[0.16em]",
+                mutedText,
+              ].join(" ")}
+            >
               Page {currentPage} of {totalPages}
             </p>
             <div className="flex items-center gap-2">

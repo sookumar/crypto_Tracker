@@ -92,14 +92,25 @@ export function TrendingPage() {
     mode: "percent" | "volume",
   ) => (
     <div className={["rounded-3xl p-4", surfaceCard].join(" ")}>
-      <h2 className={isLight ? "mb-3 px-2 text-lg font-semibold text-slate-900" : "mb-3 px-2 text-lg font-semibold text-white"}>{title}</h2>
+      <h2
+        className={
+          isLight
+            ? "mb-3 px-2 text-lg font-semibold text-slate-900"
+            : "mb-3 px-2 text-lg font-semibold text-white"
+        }
+      >
+        {title}
+      </h2>
       <div className="space-y-2">
         {items.map((coin) => {
           const positive = coin.priceChangePercentage24h >= 0;
           return (
             <div
               key={coin.id}
-              className={["flex items-center justify-between rounded-2xl px-3 py-2.5", softPanel].join(" ")}
+              className={[
+                "flex items-center justify-between rounded-2xl px-3 py-2.5",
+                softPanel,
+              ].join(" ")}
             >
               <div className="flex items-center gap-3">
                 <img
@@ -109,10 +120,21 @@ export function TrendingPage() {
                   loading="lazy"
                 />
                 <div>
-                  <p className={isLight ? "text-sm font-semibold text-slate-900" : "text-sm font-semibold text-white"}>
+                  <p
+                    className={
+                      isLight
+                        ? "text-sm font-semibold text-slate-900"
+                        : "text-sm font-semibold text-white"
+                    }
+                  >
                     {coin.name}
                   </p>
-                  <p className={["text-xs uppercase tracking-[0.14em]", mutedText].join(" ")}>
+                  <p
+                    className={[
+                      "text-xs uppercase tracking-[0.14em]",
+                      mutedText,
+                    ].join(" ")}
+                  >
                     {coin.symbol}
                   </p>
                 </div>
@@ -144,7 +166,11 @@ export function TrendingPage() {
       description="Monitor momentum with live top gainers, sharpest pullbacks, and highest-volume assets."
     >
       {loading && (
-        <p className={["rounded-3xl p-6 text-sm", surfaceCard, mutedText].join(" ")}>
+        <p
+          className={["rounded-3xl p-6 text-sm", surfaceCard, mutedText].join(
+            " ",
+          )}
+        >
           Loading trending feed...
         </p>
       )}

@@ -146,23 +146,47 @@ export function PortfolioPage() {
     >
       <div className="grid gap-4 md:grid-cols-3">
         <div className={["rounded-3xl p-5", surfaceCard].join(" ")}>
-          <p className={["text-xs uppercase tracking-[0.22em]", mutedText].join(" ")}>
+          <p
+            className={["text-xs uppercase tracking-[0.22em]", mutedText].join(
+              " ",
+            )}
+          >
             Total Value
           </p>
-          <p className={isLight ? "mt-3 text-2xl font-semibold text-slate-900" : "mt-3 text-2xl font-semibold text-white"}>
+          <p
+            className={
+              isLight
+                ? "mt-3 text-2xl font-semibold text-slate-900"
+                : "mt-3 text-2xl font-semibold text-white"
+            }
+          >
             {formatCurrency(summary.totalValue)}
           </p>
         </div>
         <div className={["rounded-3xl p-5", surfaceCard].join(" ")}>
-          <p className={["text-xs uppercase tracking-[0.22em]", mutedText].join(" ")}>
+          <p
+            className={["text-xs uppercase tracking-[0.22em]", mutedText].join(
+              " ",
+            )}
+          >
             Cost Basis
           </p>
-          <p className={isLight ? "mt-3 text-2xl font-semibold text-slate-900" : "mt-3 text-2xl font-semibold text-white"}>
+          <p
+            className={
+              isLight
+                ? "mt-3 text-2xl font-semibold text-slate-900"
+                : "mt-3 text-2xl font-semibold text-white"
+            }
+          >
             {formatCurrency(summary.totalCost)}
           </p>
         </div>
         <div className={["rounded-3xl p-5", surfaceCard].join(" ")}>
-          <p className={["text-xs uppercase tracking-[0.22em]", mutedText].join(" ")}>
+          <p
+            className={["text-xs uppercase tracking-[0.22em]", mutedText].join(
+              " ",
+            )}
+          >
             Unrealized P/L
           </p>
           <p
@@ -182,7 +206,13 @@ export function PortfolioPage() {
           onSubmit={submitHolding}
           className={["rounded-3xl p-6", surfaceCard].join(" ")}
         >
-          <h2 className={isLight ? "text-lg font-semibold text-slate-900" : "text-lg font-semibold text-white"}>
+          <h2
+            className={
+              isLight
+                ? "text-lg font-semibold text-slate-900"
+                : "text-lg font-semibold text-white"
+            }
+          >
             Add / Update Holding
           </h2>
 
@@ -264,23 +294,39 @@ export function PortfolioPage() {
         </form>
 
         <div className={["rounded-3xl p-4", surfaceCard].join(" ")}>
-          <h2 className={isLight ? "mb-3 px-2 text-lg font-semibold text-slate-900" : "mb-3 px-2 text-lg font-semibold text-white"}>
+          <h2
+            className={
+              isLight
+                ? "mb-3 px-2 text-lg font-semibold text-slate-900"
+                : "mb-3 px-2 text-lg font-semibold text-white"
+            }
+          >
             Your Holdings
           </h2>
           {summary.rows.length === 0 ? (
-            <p className={["rounded-2xl p-4 text-sm", softPanel, mutedText].join(" ")}>
+            <p
+              className={["rounded-2xl p-4 text-sm", softPanel, mutedText].join(
+                " ",
+              )}
+            >
               No holdings yet. Add your first coin on the left panel.
             </p>
           ) : (
-            <div className={[
-              "overflow-auto rounded-2xl",
-              isLight ? "border border-slate-200 bg-white" : "border border-slate-800/70",
-            ].join(" ")}>
+            <div
+              className={[
+                "overflow-auto rounded-2xl",
+                isLight
+                  ? "border border-slate-200 bg-white"
+                  : "border border-slate-800/70",
+              ].join(" ")}
+            >
               <table className="w-full min-w-[780px] text-left text-sm">
                 <thead
                   className={[
                     "text-xs uppercase tracking-[0.16em]",
-                    isLight ? "bg-slate-50 text-slate-500" : "bg-slate-950/95 text-slate-400",
+                    isLight
+                      ? "bg-slate-50 text-slate-500"
+                      : "bg-slate-950/95 text-slate-400",
                   ].join(" ")}
                 >
                   <tr>
@@ -306,20 +352,49 @@ export function PortfolioPage() {
                         ].join(" ")}
                       >
                         <td className="px-3 py-3">
-                          <p className={isLight ? "font-semibold text-slate-900" : "font-semibold text-white"}>
+                          <p
+                            className={
+                              isLight
+                                ? "font-semibold text-slate-900"
+                                : "font-semibold text-white"
+                            }
+                          >
                             {coin?.name ?? row.coinId}
                           </p>
-                          <p className={["text-xs uppercase tracking-[0.14em]", mutedText].join(" ")}>
+                          <p
+                            className={[
+                              "text-xs uppercase tracking-[0.14em]",
+                              mutedText,
+                            ].join(" ")}
+                          >
                             {coin?.symbol ?? "n/a"}
                           </p>
                         </td>
-                        <td className={isLight ? "px-3 py-3 text-slate-700" : "px-3 py-3 text-slate-300"}>
+                        <td
+                          className={
+                            isLight
+                              ? "px-3 py-3 text-slate-700"
+                              : "px-3 py-3 text-slate-300"
+                          }
+                        >
                           {row.amount}
                         </td>
-                        <td className={isLight ? "px-3 py-3 text-slate-700" : "px-3 py-3 text-slate-300"}>
+                        <td
+                          className={
+                            isLight
+                              ? "px-3 py-3 text-slate-700"
+                              : "px-3 py-3 text-slate-300"
+                          }
+                        >
                           {formatCurrency(row.currentPrice)}
                         </td>
-                        <td className={isLight ? "px-3 py-3 text-slate-900" : "px-3 py-3 text-slate-100"}>
+                        <td
+                          className={
+                            isLight
+                              ? "px-3 py-3 text-slate-900"
+                              : "px-3 py-3 text-slate-100"
+                          }
+                        >
                           {formatCurrency(row.currentValue)}
                         </td>
                         <td

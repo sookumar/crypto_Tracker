@@ -58,7 +58,10 @@ export function Layout() {
       style={{
         ["--sidebar-width" as string]: collapsed ? "70px" : "240px",
       }}
-      className={["min-h-screen transition-colors duration-300", headerThemeClasses].join(" ")}
+      className={[
+        "min-h-screen transition-colors duration-300",
+        headerThemeClasses,
+      ].join(" ")}
     >
       <Sidebar
         collapsed={collapsed}
@@ -71,7 +74,9 @@ export function Layout() {
             searchTerm={searchTerm}
             onSearchTermChange={setSearchTerm}
             theme={theme}
-            onThemeToggle={() => setTheme((value) => (value === "dark" ? "light" : "dark"))}
+            onThemeToggle={() =>
+              setTheme((value) => (value === "dark" ? "light" : "dark"))
+            }
             unreadCount={3}
           />
           <Outlet context={{ searchTerm, theme } as LayoutOutletContext} />

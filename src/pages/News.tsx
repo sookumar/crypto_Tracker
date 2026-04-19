@@ -124,7 +124,11 @@ export function NewsPage() {
       description="Auto-generated market intelligence feed from live price, momentum, and volume signals."
     >
       {loading && (
-        <p className={["rounded-3xl p-6 text-sm", surfaceCard, mutedText].join(" ")}>
+        <p
+          className={["rounded-3xl p-6 text-sm", surfaceCard, mutedText].join(
+            " ",
+          )}
+        >
           Loading market intelligence...
         </p>
       )}
@@ -141,22 +145,47 @@ export function NewsPage() {
               key={item.id}
               className={[
                 "rounded-3xl border p-5",
-                item.tone === "up" && (isLight ? "border-emerald-200 bg-emerald-50" : "border-emerald-500/30 bg-emerald-500/10"),
-                item.tone === "down" && (isLight ? "border-rose-200 bg-rose-50" : "border-rose-500/30 bg-rose-500/10"),
+                item.tone === "up" &&
+                  (isLight
+                    ? "border-emerald-200 bg-emerald-50"
+                    : "border-emerald-500/30 bg-emerald-500/10"),
+                item.tone === "down" &&
+                  (isLight
+                    ? "border-rose-200 bg-rose-50"
+                    : "border-rose-500/30 bg-rose-500/10"),
                 item.tone === "neutral" &&
-                  (isLight ? "border-slate-200 bg-white" : "border-slate-800/70 bg-slate-950/70"),
+                  (isLight
+                    ? "border-slate-200 bg-white"
+                    : "border-slate-800/70 bg-slate-950/70"),
               ].join(" ")}
             >
-              <p className={["text-xs uppercase tracking-[0.2em]", mutedText].join(" ")}>
+              <p
+                className={[
+                  "text-xs uppercase tracking-[0.2em]",
+                  mutedText,
+                ].join(" ")}
+              >
                 {new Date().toLocaleTimeString([], {
                   hour: "2-digit",
                   minute: "2-digit",
                 })}
               </p>
-              <h2 className={isLight ? "mt-2 text-xl font-semibold text-slate-900" : "mt-2 text-xl font-semibold text-white"}>
+              <h2
+                className={
+                  isLight
+                    ? "mt-2 text-xl font-semibold text-slate-900"
+                    : "mt-2 text-xl font-semibold text-white"
+                }
+              >
                 {item.title}
               </h2>
-              <p className={isLight ? "mt-3 text-sm leading-6 text-slate-700" : "mt-3 text-sm leading-6 text-slate-300"}>
+              <p
+                className={
+                  isLight
+                    ? "mt-3 text-sm leading-6 text-slate-700"
+                    : "mt-3 text-sm leading-6 text-slate-300"
+                }
+              >
                 {item.detail}
               </p>
             </article>
@@ -165,7 +194,11 @@ export function NewsPage() {
       )}
 
       {!loading && !error && bulletins.length === 0 && (
-        <p className={["rounded-3xl p-6 text-sm", surfaceCard, mutedText].join(" ")}>
+        <p
+          className={["rounded-3xl p-6 text-sm", surfaceCard, mutedText].join(
+            " ",
+          )}
+        >
           No market bulletins available yet.
         </p>
       )}

@@ -22,7 +22,8 @@ function formatCurrency(value: number): string {
 }
 
 export function WatchlistPage() {
-  const { searchTerm: headerSearchTerm, theme } = useOutletContext<LayoutOutletContext>();
+  const { searchTerm: headerSearchTerm, theme } =
+    useOutletContext<LayoutOutletContext>();
   const [coins, setCoins] = useState<MarketCoin[]>([]);
   const [watchlist, setWatchlist] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
@@ -149,7 +150,9 @@ export function WatchlistPage() {
     >
       <div className={["rounded-3xl p-6", surfaceCard].join(" ")}>
         {loading && (
-          <p className={["text-sm", mutedText].join(" ")}>Loading watchlist...</p>
+          <p className={["text-sm", mutedText].join(" ")}>
+            Loading watchlist...
+          </p>
         )}
 
         {!loading && error && (
@@ -159,14 +162,23 @@ export function WatchlistPage() {
         )}
 
         {!loading && !error && watchlistCoins.length === 0 && (
-          <p className={["rounded-2xl p-4 text-sm", softPanel, mutedText].join(" ")}>
+          <p
+            className={["rounded-2xl p-4 text-sm", softPanel, mutedText].join(
+              " ",
+            )}
+          >
             Your watchlist is empty. Add coins from the dashboard market table.
           </p>
         )}
 
         {!loading && !error && watchlistCoins.length > 0 && (
           <>
-            <div className={["mb-3 grid gap-3 rounded-2xl p-3 md:grid-cols-[1fr_auto_auto]", softPanel].join(" ")}>
+            <div
+              className={[
+                "mb-3 grid gap-3 rounded-2xl p-3 md:grid-cols-[1fr_auto_auto]",
+                softPanel,
+              ].join(" ")}
+            >
               <input
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
@@ -187,27 +199,42 @@ export function WatchlistPage() {
                 }
                 className={[
                   "rounded-xl px-3 py-2 text-sm outline-none",
-                  isLight ? "border border-slate-200 bg-white text-slate-900" : "border border-slate-800 bg-slate-950/80 text-slate-200",
+                  isLight
+                    ? "border border-slate-200 bg-white text-slate-900"
+                    : "border border-slate-800 bg-slate-950/80 text-slate-200",
                 ].join(" ")}
               >
                 <option value="all">All</option>
                 <option value="gainers">Gainers</option>
                 <option value="losers">Losers</option>
               </select>
-              <p className={["self-center text-xs uppercase tracking-[0.16em]", mutedText].join(" ")}>
+              <p
+                className={[
+                  "self-center text-xs uppercase tracking-[0.16em]",
+                  mutedText,
+                ].join(" ")}
+              >
                 {filteredCoins.length} results
               </p>
             </div>
 
-            <div className={[
-              "overflow-auto rounded-2xl",
-              isLight ? "border border-slate-200 bg-white" : "border border-slate-800/70",
-            ].join(" ")}>
-              <table className="w-full min-w-[680px] text-left text-sm">
-                <thead className={[
-                  "text-xs uppercase tracking-[0.16em]",
-                  isLight ? "bg-slate-50 text-slate-500" : "bg-slate-950/95 text-slate-400",
-                ].join(" ")}>
+            <div
+              className={[
+                "overflow-auto rounded-2xl",
+                isLight
+                  ? "border border-slate-200 bg-white"
+                  : "border border-slate-800/70 bg-slate-950/45",
+              ].join(" ")}
+            >
+              <table className="w-full min-w-[680px] text-left text-[13px] md:text-sm">
+                <thead
+                  className={[
+                    "sticky top-0 z-10 text-xs uppercase tracking-[0.16em]",
+                    isLight
+                      ? "bg-slate-50 text-slate-500"
+                      : "bg-slate-950/95 text-slate-400",
+                  ].join(" ")}
+                >
                   <tr>
                     <th className="px-4 py-3 font-medium">Coin</th>
                     <th className="px-4 py-3 font-medium">Price</th>
@@ -224,7 +251,9 @@ export function WatchlistPage() {
                         key={coin.id}
                         className={[
                           "border-t transition",
-                          isLight ? "border-slate-200 hover:bg-slate-50" : "border-slate-800/70 hover:bg-slate-900/55",
+                          isLight
+                            ? "border-slate-200 hover:bg-slate-50"
+                            : "border-slate-800/70 hover:bg-slate-900/55",
                         ].join(" ")}
                       >
                         <td className="px-4 py-3">
@@ -236,16 +265,33 @@ export function WatchlistPage() {
                               loading="lazy"
                             />
                             <div>
-                              <p className={isLight ? "font-semibold text-slate-900" : "font-semibold text-white"}>
+                              <p
+                                className={
+                                  isLight
+                                    ? "font-semibold text-slate-900"
+                                    : "font-semibold text-white"
+                                }
+                              >
                                 {coin.name}
                               </p>
-                              <p className={["text-xs uppercase tracking-[0.14em]", mutedText].join(" ")}>
+                              <p
+                                className={[
+                                  "text-xs uppercase tracking-[0.14em]",
+                                  mutedText,
+                                ].join(" ")}
+                              >
                                 {coin.symbol}
                               </p>
                             </div>
                           </div>
                         </td>
-                        <td className={isLight ? "px-4 py-3 text-slate-700" : "px-4 py-3 text-slate-200"}>
+                        <td
+                          className={
+                            isLight
+                              ? "px-4 py-3 text-slate-700"
+                              : "px-4 py-3 text-slate-200"
+                          }
+                        >
                           {formatCurrency(coin.currentPrice)}
                         </td>
                         <td
@@ -257,7 +303,13 @@ export function WatchlistPage() {
                           {positive ? "+" : ""}
                           {coin.priceChangePercentage24h.toFixed(2)}%
                         </td>
-                        <td className={isLight ? "px-4 py-3 text-slate-700" : "px-4 py-3 text-slate-300"}>
+                        <td
+                          className={
+                            isLight
+                              ? "px-4 py-3 text-slate-700"
+                              : "px-4 py-3 text-slate-300"
+                          }
+                        >
                           #{coin.marketCapRank}
                         </td>
                         <td className="px-4 py-3">
@@ -282,14 +334,25 @@ export function WatchlistPage() {
             </div>
 
             {filteredCoins.length === 0 && (
-              <p className={["mt-3 rounded-2xl p-4 text-sm", softPanel, mutedText].join(" ")}>
+              <p
+                className={[
+                  "mt-3 rounded-2xl p-4 text-sm",
+                  softPanel,
+                  mutedText,
+                ].join(" ")}
+              >
                 No watchlist coins matched your search/filter criteria.
               </p>
             )}
 
             {filteredCoins.length > 0 && (
               <div className="mt-3 flex items-center justify-between px-1">
-                <p className={["text-xs uppercase tracking-[0.16em]", mutedText].join(" ")}>
+                <p
+                  className={[
+                    "text-xs uppercase tracking-[0.16em]",
+                    mutedText,
+                  ].join(" ")}
+                >
                   Page {currentPage} of {totalPages}
                 </p>
                 <div className="flex items-center gap-2">
