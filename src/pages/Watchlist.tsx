@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { SectionPage } from "../components/SectionPage";
+import { useOutletContext } from "react-router-dom";
 import {
   fetchBackendWatchlist,
   saveBackendWatchlist,
@@ -10,6 +11,7 @@ import {
   saveWatchlist,
   toggleWatchlistCoin,
 } from "../features/watchlist/watchlistStore";
+import type { LayoutOutletContext } from "../components/Layout";
 
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat("en-US", {
@@ -20,6 +22,7 @@ function formatCurrency(value: number): string {
 }
 
 export function WatchlistPage() {
+  const { searchTerm: headerSearchTerm, theme } = useOutletContext<LayoutOutletContext>();
   const [coins, setCoins] = useState<MarketCoin[]>([]);
   const [watchlist, setWatchlist] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
@@ -29,6 +32,15 @@ export function WatchlistPage() {
     "all" | "gainers" | "losers"
   >("all");
   const [currentPage, setCurrentPage] = useState(1);
+
+  const isLight = theme === "light";
+  const surfaceCard = isLight
+    ? "border border-slate-200 bg-white text-slate-900"
+    : "border border-slate-800/70 bg-slate-950/70 text-slate-100";
+  const softPanel = isLight
+    ? "border border-slate-200 bg-slate-50 text-slate-900"
+    : "border border-slate-800/70 bg-slate-900/45 text-slate-100";
+  const mutedText = isLight ? "text-slate-600" : "text-slate-400";
 
   useEffect(() => {
     let active = true;
@@ -87,7 +99,7 @@ export function WatchlistPage() {
   );
 
   const filteredCoins = useMemo(() => {
-    const term = searchTerm.trim().toLowerCase();
+    const term = `${searchTerm} ${headerSearchTerm}`.trim().toLowerCase();
 
     return watchlistCoins.filter((coin) => {
       const matchesSearch =
@@ -135,31 +147,36 @@ export function WatchlistPage() {
       title="Watchlist"
       description="Tracked assets synced with backend storage, ready for quick monitoring and actions."
     >
-      <div className="rounded-3xl border border-slate-800/70 bg-slate-950/70 p-6">
+      <div className={["rounded-3xl p-6", surfaceCard].join(" ")}>
         {loading && (
-          <p className="text-sm text-slate-400">Loading watchlist...</p>
+          <p className={["text-sm", mutedText].join(" ")}>Loading watchlist...</p>
         )}
 
         {!loading && error && (
-          <p className="rounded-2xl border border-rose-500/35 bg-rose-500/10 p-4 text-sm text-rose-100">
+          <p className="rounded-2xl border border-rose-500/35 bg-rose-500/10 p-4 text-sm text-rose-600">
             {error}
           </p>
         )}
 
         {!loading && !error && watchlistCoins.length === 0 && (
-          <p className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4 text-sm text-slate-400">
+          <p className={["rounded-2xl p-4 text-sm", softPanel, mutedText].join(" ")}>
             Your watchlist is empty. Add coins from the dashboard market table.
           </p>
         )}
 
         {!loading && !error && watchlistCoins.length > 0 && (
           <>
-            <div className="mb-3 grid gap-3 rounded-2xl border border-slate-800/70 bg-slate-900/45 p-3 md:grid-cols-[1fr_auto_auto]">
+            <div className={["mb-3 grid gap-3 rounded-2xl p-3 md:grid-cols-[1fr_auto_auto]", softPanel].join(" ")}>
               <input
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
                 placeholder="Search in watchlist"
-                className="w-full rounded-xl border border-slate-800 bg-slate-950/80 px-3 py-2 text-sm text-slate-200 outline-none transition focus:border-cyan-400/50"
+                className={[
+                  "w-full rounded-xl px-3 py-2 text-sm outline-none transition",
+                  isLight
+                    ? "border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:border-cyan-400"
+                    : "border border-slate-800 bg-slate-950/80 text-slate-200 focus:border-cyan-400/50",
+                ].join(" ")}
               />
               <select
                 value={performanceFilter}
@@ -168,20 +185,29 @@ export function WatchlistPage() {
                     event.target.value as "all" | "gainers" | "losers",
                   )
                 }
-                className="rounded-xl border border-slate-800 bg-slate-950/80 px-3 py-2 text-sm text-slate-200 outline-none"
+                className={[
+                  "rounded-xl px-3 py-2 text-sm outline-none",
+                  isLight ? "border border-slate-200 bg-white text-slate-900" : "border border-slate-800 bg-slate-950/80 text-slate-200",
+                ].join(" ")}
               >
                 <option value="all">All</option>
                 <option value="gainers">Gainers</option>
                 <option value="losers">Losers</option>
               </select>
-              <p className="self-center text-xs uppercase tracking-[0.16em] text-slate-500">
+              <p className={["self-center text-xs uppercase tracking-[0.16em]", mutedText].join(" ")}>
                 {filteredCoins.length} results
               </p>
             </div>
 
-            <div className="overflow-auto rounded-2xl border border-slate-800/70">
+            <div className={[
+              "overflow-auto rounded-2xl",
+              isLight ? "border border-slate-200 bg-white" : "border border-slate-800/70",
+            ].join(" ")}>
               <table className="w-full min-w-[680px] text-left text-sm">
-                <thead className="bg-slate-950/95 text-xs uppercase tracking-[0.16em] text-slate-400">
+                <thead className={[
+                  "text-xs uppercase tracking-[0.16em]",
+                  isLight ? "bg-slate-50 text-slate-500" : "bg-slate-950/95 text-slate-400",
+                ].join(" ")}>
                   <tr>
                     <th className="px-4 py-3 font-medium">Coin</th>
                     <th className="px-4 py-3 font-medium">Price</th>
@@ -196,7 +222,10 @@ export function WatchlistPage() {
                     return (
                       <tr
                         key={coin.id}
-                        className="border-t border-slate-800/70 hover:bg-slate-900/55"
+                        className={[
+                          "border-t transition",
+                          isLight ? "border-slate-200 hover:bg-slate-50" : "border-slate-800/70 hover:bg-slate-900/55",
+                        ].join(" ")}
                       >
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-3">
@@ -207,16 +236,16 @@ export function WatchlistPage() {
                               loading="lazy"
                             />
                             <div>
-                              <p className="font-semibold text-white">
+                              <p className={isLight ? "font-semibold text-slate-900" : "font-semibold text-white"}>
                                 {coin.name}
                               </p>
-                              <p className="text-xs uppercase tracking-[0.14em] text-slate-500">
+                              <p className={["text-xs uppercase tracking-[0.14em]", mutedText].join(" ")}>
                                 {coin.symbol}
                               </p>
                             </div>
                           </div>
                         </td>
-                        <td className="px-4 py-3 text-slate-200">
+                        <td className={isLight ? "px-4 py-3 text-slate-700" : "px-4 py-3 text-slate-200"}>
                           {formatCurrency(coin.currentPrice)}
                         </td>
                         <td
@@ -228,14 +257,19 @@ export function WatchlistPage() {
                           {positive ? "+" : ""}
                           {coin.priceChangePercentage24h.toFixed(2)}%
                         </td>
-                        <td className="px-4 py-3 text-slate-300">
+                        <td className={isLight ? "px-4 py-3 text-slate-700" : "px-4 py-3 text-slate-300"}>
                           #{coin.marketCapRank}
                         </td>
                         <td className="px-4 py-3">
                           <button
                             type="button"
                             onClick={() => toggleCoin(coin.id)}
-                            className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-rose-400/40 hover:bg-rose-500/10 hover:text-rose-100"
+                            className={[
+                              "rounded-xl border px-3 py-1.5 text-xs font-semibold transition",
+                              isLight
+                                ? "border-slate-200 bg-white text-slate-700 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600"
+                                : "border-slate-700 bg-slate-900 text-slate-200 hover:border-rose-400/40 hover:bg-rose-500/10 hover:text-rose-100",
+                            ].join(" ")}
                           >
                             Remove
                           </button>
@@ -248,14 +282,14 @@ export function WatchlistPage() {
             </div>
 
             {filteredCoins.length === 0 && (
-              <p className="mt-3 rounded-2xl border border-slate-800/70 bg-slate-900/45 p-4 text-sm text-slate-400">
+              <p className={["mt-3 rounded-2xl p-4 text-sm", softPanel, mutedText].join(" ")}>
                 No watchlist coins matched your search/filter criteria.
               </p>
             )}
 
             {filteredCoins.length > 0 && (
               <div className="mt-3 flex items-center justify-between px-1">
-                <p className="text-xs uppercase tracking-[0.16em] text-slate-500">
+                <p className={["text-xs uppercase tracking-[0.16em]", mutedText].join(" ")}>
                   Page {currentPage} of {totalPages}
                 </p>
                 <div className="flex items-center gap-2">
@@ -265,7 +299,12 @@ export function WatchlistPage() {
                       setCurrentPage((value) => Math.max(1, value - 1))
                     }
                     disabled={currentPage <= 1}
-                    className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 transition enabled:hover:border-cyan-400/40 enabled:hover:text-cyan-200 disabled:opacity-45"
+                    className={[
+                      "rounded-lg px-3 py-1.5 text-xs font-semibold transition disabled:opacity-45",
+                      isLight
+                        ? "border border-slate-200 bg-white text-slate-700 enabled:hover:border-cyan-400"
+                        : "border border-slate-700 bg-slate-900 text-slate-200 enabled:hover:border-cyan-400/40 enabled:hover:text-cyan-200",
+                    ].join(" ")}
                   >
                     Previous
                   </button>
@@ -275,7 +314,12 @@ export function WatchlistPage() {
                       setCurrentPage((value) => Math.min(totalPages, value + 1))
                     }
                     disabled={currentPage >= totalPages}
-                    className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 transition enabled:hover:border-cyan-400/40 enabled:hover:text-cyan-200 disabled:opacity-45"
+                    className={[
+                      "rounded-lg px-3 py-1.5 text-xs font-semibold transition disabled:opacity-45",
+                      isLight
+                        ? "border border-slate-200 bg-white text-slate-700 enabled:hover:border-cyan-400"
+                        : "border border-slate-700 bg-slate-900 text-slate-200 enabled:hover:border-cyan-400/40 enabled:hover:text-cyan-200",
+                    ].join(" ")}
                   >
                     Next
                   </button>

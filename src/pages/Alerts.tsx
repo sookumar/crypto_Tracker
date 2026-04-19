@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { SectionPage } from "../components/SectionPage";
+import { useOutletContext } from "react-router-dom";
 import {
   fetchBackendAlerts,
   saveBackendAlerts,
@@ -14,6 +15,7 @@ import {
   type PriceAlert,
   upsertAlert,
 } from "../features/alerts/alertsEngine";
+import type { LayoutOutletContext } from "../components/Layout";
 
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat("en-US", {
@@ -24,6 +26,7 @@ function formatCurrency(value: number): string {
 }
 
 export function AlertsPage() {
+  const { theme } = useOutletContext<LayoutOutletContext>();
   const [coins, setCoins] = useState<MarketCoin[]>([]);
   const [alerts, setAlerts] = useState<PriceAlert[]>([]);
   const [loading, setLoading] = useState(true);
@@ -31,6 +34,15 @@ export function AlertsPage() {
   const [coinId, setCoinId] = useState("");
   const [direction, setDirection] = useState<AlertDirection>("above");
   const [targetPrice, setTargetPrice] = useState("");
+
+  const isLight = theme === "light";
+  const surfaceCard = isLight
+    ? "border border-slate-200 bg-white text-slate-900"
+    : "border border-slate-800/70 bg-slate-950/70 text-slate-100";
+  const softPanel = isLight
+    ? "border border-slate-200 bg-slate-50 text-slate-900"
+    : "border border-slate-800/70 bg-slate-900/45 text-slate-100";
+  const mutedText = isLight ? "text-slate-600" : "text-slate-400";
 
   useEffect(() => {
     let active = true;
@@ -150,22 +162,27 @@ export function AlertsPage() {
       <div className="grid gap-6 xl:grid-cols-[1fr_1.4fr]">
         <form
           onSubmit={createAlert}
-          className="rounded-3xl border border-slate-800/70 bg-slate-950/70 p-6"
+          className={["rounded-3xl p-6", surfaceCard].join(" ")}
         >
-          <h2 className="text-lg font-semibold text-white">Create Alert</h2>
+          <h2 className={isLight ? "text-lg font-semibold text-slate-900" : "text-lg font-semibold text-white"}>Create Alert</h2>
 
           {error && (
-            <p className="mt-4 rounded-2xl border border-rose-500/35 bg-rose-500/10 p-3 text-sm text-rose-100">
+            <p className="mt-4 rounded-2xl border border-rose-500/35 bg-rose-500/10 p-3 text-sm text-rose-600">
               {error}
             </p>
           )}
 
-          <label className="mt-4 block text-sm text-slate-300">
+          <label className={["mt-4 block text-sm", mutedText].join(" ")}>
             Coin
             <select
               value={coinId}
               onChange={(event) => setCoinId(event.target.value)}
-              className="mt-2 w-full rounded-2xl border border-slate-800 bg-slate-900/90 px-3 py-2.5 text-sm text-slate-100 outline-none"
+              className={[
+                "mt-2 w-full rounded-2xl px-3 py-2.5 text-sm outline-none",
+                isLight
+                  ? "border border-slate-200 bg-white text-slate-900"
+                  : "border border-slate-800 bg-slate-900/90 text-slate-100",
+              ].join(" ")}
               required
             >
               {coins.map((coin) => (
@@ -176,21 +193,26 @@ export function AlertsPage() {
             </select>
           </label>
 
-          <label className="mt-4 block text-sm text-slate-300">
+          <label className={["mt-4 block text-sm", mutedText].join(" ")}>
             Direction
             <select
               value={direction}
               onChange={(event) =>
                 setDirection(event.target.value === "below" ? "below" : "above")
               }
-              className="mt-2 w-full rounded-2xl border border-slate-800 bg-slate-900/90 px-3 py-2.5 text-sm text-slate-100 outline-none"
+              className={[
+                "mt-2 w-full rounded-2xl px-3 py-2.5 text-sm outline-none",
+                isLight
+                  ? "border border-slate-200 bg-white text-slate-900"
+                  : "border border-slate-800 bg-slate-900/90 text-slate-100",
+              ].join(" ")}
             >
               <option value="above">Above target price</option>
               <option value="below">Below target price</option>
             </select>
           </label>
 
-          <label className="mt-4 block text-sm text-slate-300">
+          <label className={["mt-4 block text-sm", mutedText].join(" ")}>
             Target Price
             <input
               type="number"
@@ -198,7 +220,12 @@ export function AlertsPage() {
               step="any"
               value={targetPrice}
               onChange={(event) => setTargetPrice(event.target.value)}
-              className="mt-2 w-full rounded-2xl border border-slate-800 bg-slate-900/90 px-3 py-2.5 text-sm text-slate-100 outline-none"
+              className={[
+                "mt-2 w-full rounded-2xl px-3 py-2.5 text-sm outline-none",
+                isLight
+                  ? "border border-slate-200 bg-white text-slate-900"
+                  : "border border-slate-800 bg-slate-900/90 text-slate-100",
+              ].join(" ")}
               placeholder="0.00"
               required
             />
@@ -214,12 +241,12 @@ export function AlertsPage() {
         </form>
 
         <div className="space-y-4">
-          <div className="rounded-3xl border border-slate-800/70 bg-slate-950/70 p-4">
-            <h2 className="mb-3 px-2 text-lg font-semibold text-white">
+          <div className={["rounded-3xl p-4", surfaceCard].join(" ")}>
+            <h2 className={isLight ? "mb-3 px-2 text-lg font-semibold text-slate-900" : "mb-3 px-2 text-lg font-semibold text-white"}>
               Active Alerts
             </h2>
             {alerts.length === 0 ? (
-              <p className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4 text-sm text-slate-400">
+              <p className={["rounded-2xl p-4 text-sm", softPanel, mutedText].join(" ")}>
                 No alerts yet. Create one from the form.
               </p>
             ) : (
@@ -229,14 +256,14 @@ export function AlertsPage() {
                   return (
                     <div
                       key={alert.id}
-                      className="rounded-2xl border border-slate-800/70 bg-slate-900/45 p-4"
+                      className={["rounded-2xl p-4", softPanel].join(" ")}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <p className="font-semibold text-white">
+                          <p className={isLight ? "font-semibold text-slate-900" : "font-semibold text-white"}>
                             {coin?.name ?? alert.coinId}
                           </p>
-                          <p className="text-sm text-slate-400">
+                          <p className={["text-sm", mutedText].join(" ")}>
                             Trigger when price goes {alert.direction}{" "}
                             {formatCurrency(alert.targetPrice)}
                           </p>
@@ -248,8 +275,12 @@ export function AlertsPage() {
                             className={[
                               "rounded-xl border px-3 py-1.5 text-xs font-semibold transition",
                               alert.enabled
-                                ? "border-emerald-400/40 bg-emerald-500/15 text-emerald-200"
-                                : "border-slate-700 bg-slate-900 text-slate-300",
+                                ? isLight
+                                  ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                                  : "border-emerald-400/40 bg-emerald-500/15 text-emerald-200"
+                                : isLight
+                                  ? "border-slate-200 bg-white text-slate-600"
+                                  : "border-slate-700 bg-slate-900 text-slate-300",
                             ].join(" ")}
                           >
                             {alert.enabled ? "Enabled" : "Disabled"}
@@ -257,7 +288,12 @@ export function AlertsPage() {
                           <button
                             type="button"
                             onClick={() => deleteAlert(alert.id)}
-                            className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-rose-400/40 hover:bg-rose-500/10 hover:text-rose-100"
+                            className={[
+                              "rounded-xl border px-3 py-1.5 text-xs font-semibold transition",
+                              isLight
+                                ? "border-slate-200 bg-white text-slate-700 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600"
+                                : "border-slate-700 bg-slate-900 text-slate-200 hover:border-rose-400/40 hover:bg-rose-500/10 hover:text-rose-100",
+                            ].join(" ")}
                           >
                             Remove
                           </button>
@@ -270,12 +306,12 @@ export function AlertsPage() {
             )}
           </div>
 
-          <div className="rounded-3xl border border-slate-800/70 bg-slate-950/70 p-4">
-            <h2 className="mb-3 px-2 text-lg font-semibold text-white">
+          <div className={["rounded-3xl p-4", surfaceCard].join(" ")}>
+            <h2 className={isLight ? "mb-3 px-2 text-lg font-semibold text-slate-900" : "mb-3 px-2 text-lg font-semibold text-white"}>
               Triggered Now
             </h2>
             {triggeredAlerts.length === 0 ? (
-              <p className="rounded-2xl border border-slate-800 bg-slate-900/50 p-4 text-sm text-slate-400">
+              <p className={["rounded-2xl p-4 text-sm", softPanel, mutedText].join(" ")}>
                 No triggers at the moment.
               </p>
             ) : (
@@ -287,12 +323,17 @@ export function AlertsPage() {
                   return (
                     <div
                       key={trigger.alertId}
-                      className="rounded-2xl border border-emerald-500/35 bg-emerald-500/10 p-4"
+                      className={[
+                        "rounded-2xl border p-4",
+                        isLight
+                          ? "border-emerald-200 bg-emerald-50"
+                          : "border-emerald-500/35 bg-emerald-500/10",
+                      ].join(" ")}
                     >
-                      <p className="font-semibold text-emerald-100">
+                      <p className={isLight ? "font-semibold text-emerald-700" : "font-semibold text-emerald-100"}>
                         {coin?.name ?? trigger.coinId} alert hit
                       </p>
-                      <p className="mt-1 text-sm text-emerald-200/90">
+                      <p className={isLight ? "mt-1 text-sm text-emerald-700/90" : "mt-1 text-sm text-emerald-200/90"}>
                         Current {formatCurrency(trigger.currentPrice)} vs target{" "}
                         {formatCurrency(trigger.targetPrice)} (
                         {trigger.direction}).
