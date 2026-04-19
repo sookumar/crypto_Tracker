@@ -170,7 +170,11 @@
 }
 
 .sidebar-link.active {
-  background: linear-gradient(135deg, rgba(36, 99, 235, 0.22), rgba(31, 185, 143, 0.18));
+  background: linear-gradient(
+    135deg,
+    rgba(36, 99, 235, 0.22),
+    rgba(31, 185, 143, 0.18)
+  );
   border-color: rgba(96, 165, 250, 0.35);
   box-shadow: 0 8px 18px rgba(36, 99, 235, 0.24);
 }
@@ -229,7 +233,11 @@
 
 .sidebar-settings {
   border: 1px solid rgba(96, 165, 250, 0.24);
-  background: linear-gradient(135deg, rgba(36, 99, 235, 0.72), rgba(31, 185, 143, 0.72));
+  background: linear-gradient(
+    135deg,
+    rgba(36, 99, 235, 0.72),
+    rgba(31, 185, 143, 0.72)
+  );
   color: white;
   box-shadow: 0 12px 24px rgba(36, 99, 235, 0.24);
 }

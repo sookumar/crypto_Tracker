@@ -1,119 +1,34 @@
+@import "tailwindcss";
+
 :root {
-  --bg-gradient-from: #f4f6fb;
-  --bg-gradient-to: #e9edf5;
-  --text-main: #101828;
-  --text-muted: #667085;
-  --brand-main: #2463eb;
-  --brand-accent: #1fb98f;
-  --border-soft: rgba(16, 24, 40, 0.08);
-  --border-strong: rgba(16, 24, 40, 0.14);
-  --panel-bg: rgba(245, 249, 255, 0.66);
-  --panel-shadow: 0 12px 30px rgba(20, 61, 120, 0.08);
-  --input-bg: rgba(255, 255, 255, 0.85);
-  --layer-bg: rgba(255, 255, 255, 0.6);
-  --surface-bg-1: rgba(255, 255, 255, 0.98);
-  --surface-bg-2: rgba(255, 255, 255, 0.92);
-  --sidebar-bg-1: #0f172a;
-  --sidebar-bg-2: #111b31;
-  --input-bg-1: rgba(255, 255, 255, 0.78);
-  --input-bg-2: rgba(255, 255, 255, 0.58);
-  --input-hover-bg-1: rgba(255, 255, 255, 0.9);
-  --input-hover-bg-2: rgba(255, 255, 255, 0.78);
-  --card-accent-1: rgba(36, 99, 235, 0.07);
-  --card-accent-2: rgba(31, 185, 143, 0.07);
-  --table-highlight-1: rgba(30, 102, 255, 0.06);
-  --table-highlight-2: rgba(10, 179, 138, 0.06);
-  --chart-bg-1: rgba(255, 255, 255, 0.7);
-  --chart-bg-2: rgba(255, 255, 255, 0.35);
-  --list-item-bg: rgba(255, 255, 255, 0.62);
+  color-scheme: dark;
 }
 
-:root[data-theme="dark"] {
-  --bg-gradient-from: #0a0e14;
-  --bg-gradient-to: #0f1824;
-  --text-main: #e5eef5;
-  --text-muted: #9ca3af;
-  --brand-main: #4a8dff;
-  --brand-accent: #2dd4bf;
-  --border-soft: rgba(200, 220, 240, 0.15);
-  --border-strong: rgba(200, 220, 240, 0.25);
-  --panel-bg: rgba(15, 24, 36, 0.75);
-  --panel-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-  --input-bg: rgba(15, 24, 36, 0.85);
-  --layer-bg: rgba(25, 36, 50, 0.7);
-  --surface-bg-1: rgba(22, 32, 46, 0.96);
-  --surface-bg-2: rgba(16, 25, 37, 0.9);
-  --sidebar-bg-1: rgba(8, 13, 22, 0.99);
-  --sidebar-bg-2: rgba(9, 16, 28, 0.98);
-  --input-bg-1: rgba(25, 36, 50, 0.95);
-  --input-bg-2: rgba(20, 31, 44, 0.88);
-  --input-hover-bg-1: rgba(31, 45, 62, 0.96);
-  --input-hover-bg-2: rgba(23, 35, 49, 0.9);
-  --card-accent-1: rgba(74, 141, 255, 0.2);
-  --card-accent-2: rgba(45, 212, 191, 0.14);
-  --table-highlight-1: rgba(74, 141, 255, 0.18);
-  --table-highlight-2: rgba(45, 212, 191, 0.14);
-  --chart-bg-1: rgba(30, 44, 60, 0.92);
-  --chart-bg-2: rgba(19, 30, 42, 0.86);
-  --list-item-bg: rgba(20, 31, 44, 0.88);
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #060c16;
+  color: #e2e8f0;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
 }
 
 * {
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  color: var(--text-main);
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
-    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background:
-    radial-gradient(circle at 0% 0%, rgba(36, 99, 235, 0.12), transparent 30%),
-    radial-gradient(
-      circle at 100% 0%,
-      rgba(31, 185, 143, 0.1),
-      transparent 34%
-    ),
-    linear-gradient(
-      135deg,
-      var(--bg-gradient-from) 0%,
-      var(--bg-gradient-to) 100%
-    );
-  padding: 0;
-}
-
-#root {
-  width: 100%;
-  height: 100vh;
-}
-
-h1,
-h2,
-h3,
-p {
-  margin: 0;
-}
-
-h1 {
-  font-size: clamp(1.55rem, 2.8vw, 2.3rem);
-}
-
-h2 {
-  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
-}
-
-button,
-input,
-select {
-  font: inherit;
-}
-
-@media (max-width: 720px) {
-  body {
-    padding: 12px;
-  }
+::selection {
+  background: rgba(34, 211, 238, 0.24);
 }

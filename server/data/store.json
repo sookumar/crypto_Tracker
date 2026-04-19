@@ -1,5 +1,24 @@
 {
-  "watchlist": [],
+  "watchlist": [
+    "bitcoin"
+  ],
   "portfolio": [],
-  "alerts": []
+  "alerts": [
+    {
+      "id": "ae801163-d002-4a5c-b517-2f26235bef51",
+      "coinId": "bitcoin",
+      "direction": "above",
+      "targetPrice": 66000,
+      "enabled": true,
+      "createdAt": 1776613611833
+    },
+    {
+      "id": "bbfdc095-2bb9-4af3-b706-9bdeb83a793c",
+      "coinId": "bitcoin",
+      "direction": "above",
+      "targetPrice": 80000,
+      "enabled": true,
+      "createdAt": 1776613628807
+    }
+  ]
 }
